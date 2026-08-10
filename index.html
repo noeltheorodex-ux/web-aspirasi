@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>AKATUNSI — Database Aspirasi MPK</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">A</div>
+      <p class="eyebrow">DATABASE MPK</p>
+      <h1>AKATUNSI</h1>
+      <p class="muted">Akses pengurus untuk mengelola aspirasi siswa.</p>
+      <form id="loginForm">
+        <label>Email
+          <input id="email" type="email" autocomplete="username" placeholder="email pengurus" required>
+        </label>
+        <label>Password
+          <input id="password" type="password" autocomplete="current-password" placeholder="password" required>
+        </label>
+        <button class="primary wide" type="submit">Masuk</button>
+        <p id="loginError" class="error"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">A</div>
+        <div><strong>AKATUNSI</strong><span>Database Aspirasi</span></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-section="dashboard">Dashboard</button>
+        <button class="nav-item" data-section="aspirasi">Aspirasi</button>
+        <button class="nav-item" data-section="tambah">Tambah Aspirasi</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div id="userEmail" class="user-email"></div>
+        <button id="logoutBtn" class="ghost wide">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Majelis Perwakilan Kelas</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <button class="primary" data-section="tambah">+ Aspirasi</button>
+      </header>
+
+      <section id="dashboardSection" class="section">
+        <div class="stats">
+          <article class="stat"><span>Total</span><strong id="statTotal">0</strong></article>
+          <article class="stat"><span>Baru</span><strong id="statBaru">0</strong></article>
+          <article class="stat"><span>Diproses</span><strong id="statProses">0</strong></article>
+          <article class="stat"><span>Selesai</span><strong id="statSelesai">0</strong></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Aspirasi terbaru</h3><p class="muted">Data terbaru yang masuk ke database.</p></div></div>
+          <div id="recentList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="aspirasiSection" class="section hidden">
+        <div class="panel">
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="Cari judul, kategori, atau pengirim...">
+            <select id="statusFilter">
+              <option value="">Semua status</option>
+              <option value="Baru">Baru</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div id="aspirasiList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="tambahSection" class="section hidden">
+        <div class="panel form-panel">
+          <h3>Tambah Aspirasi</h3>
+          <p class="muted">Masukkan aspirasi secara rapi agar mudah ditindaklanjuti.</p>
+          <form id="aspirasiForm" class="form-grid">
+            <label>Nama pengirim<input id="nama" required placeholder="Nama siswa"></label>
+            <label>Kelas<input id="kelas" required placeholder="Contoh: XII TJKT 1"></label>
+            <label>Kategori
+              <select id="kategori" required>
+                <option value="">Pilih kategori</option>
+                <option>Akademik</option><option>Fasilitas</option><option>Kesiswaan</option>
+                <option>Lingkungan</option><option>Organisasi</option><option>Lainnya</option>
+              </select>
+            </label>
+            <label>Judul aspirasi<input id="judul" required placeholder="Ringkas dan jelas"></label>
+            <label class="full">Isi aspirasi<textarea id="isi" rows="6" required placeholder="Tuliskan aspirasi..."></textarea></label>
+            <div class="full actions"><button class="primary" type="submit">Simpan Aspirasi</button><button class="ghost" type="reset">Reset</button></div>
+            <p id="formMessage" class="full"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="detailDialog">
+    <div class="dialog-head"><h3 id="detailTitle">Detail Aspirasi</h3><button id="closeDialog" class="icon-btn">×</button></div>
+    <div id="detailContent"></div>
+    <div class="dialog-actions">
+      <select id="detailStatus"><option>Baru</option><option>Diproses</option><option>Selesai</option></select>
+      <button id="saveStatusBtn" class="primary">Simpan Status</button>
+      <button id="deleteBtn" class="danger">Hapus</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
